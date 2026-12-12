@@ -22,14 +22,15 @@ type WildcardsContentProps = {
 type PlaylistItem = {
   label: string;
   playlistId: string | null;
+  deadline: string | null;
 };
 
 const PLAYLISTS: PlaylistItem[] = [
-  { label: LOOPSTATION, playlistId: null },
-  { label: SOLO, playlistId: null },
-  { label: TAG_TEAM, playlistId: null },
-  { label: CREW, playlistId: null },
-  { label: `${SHOWCASE} ${PRODUCER}`, playlistId: null },
+  { label: LOOPSTATION, playlistId: null, deadline: "2/20" },
+  { label: SOLO, playlistId: null, deadline: "2/21" },
+  { label: TAG_TEAM, playlistId: null, deadline: "2/27" },
+  { label: CREW, playlistId: null, deadline: null },
+  { label: `${SHOWCASE} ${PRODUCER}`, playlistId: null, deadline: null },
 ];
 
 export const WildcardsContent = ({ locale, year }: WildcardsContentProps) => {
@@ -41,9 +42,16 @@ export const WildcardsContent = ({ locale, year }: WildcardsContentProps) => {
           <p>{m.wildcard_unofficial_notice()}</p>
         </PostIt>
 
-        {PLAYLISTS.map(({ label, playlistId }) => (
+        {PLAYLISTS.map(({ label, playlistId, deadline }) => (
           <section key={label} className="mb-16">
-            <h2 className="mb-4 text-xl font-bold">{label}</h2>
+            <h2 className="mb-4 text-xl font-bold">
+              {label}
+              {deadline ? (
+                <span className="ml-2 text-base font-normal text-(--secondary-text-color)">
+                  {m.wildcard_list_deadline({ date: deadline })}
+                </span>
+              ) : null}
+            </h2>
             {playlistId ? (
               <>
                 <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
