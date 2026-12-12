@@ -27,12 +27,12 @@ export const TopContent = ({ locale, yearWithCountry }: TopContentProps) => {
             image="/images/sora.webp"
             href={`/${locale}/${year}/participants`}
           />
-          <LinkCard text={<span>{m.rules()}<br />{m.judges()}</span>} image="/images/mahiro.webp" href={`/${locale}/${year}/rule`} />
+          <LinkCard text={m.rules()} image="/images/mahiro.webp" href={`/${locale}/${year}/rule`} />
           <LinkCard text={m.time_table()} image="/images/scott_jackson.webp" href={`/${locale}/${year}/timetable`} />
           <LinkCard text={teamLabel} image={teamImage} href={teamHref} />
         </div>
         <div className="mb-18 flex flex-wrap gap-4">
-          <LinkCard text={m.withdrawn_list()} image="/images/b4start.webp" href={`/${locale}/${year}/cancel`} />
+          <LinkCard text={m.rule_judges_list()} image="/images/b4start.webp" href={`/${locale}/${year}/judges`} />
           <LinkCard text={m.venue_tickets()} image="/images/dice.webp" href={`/${locale}/${year}/ticket`} />
           <LinkCard text={m.livestream()} image="/images/sinjo.webp" href={`/${locale}/${year}/stream`} />
           <LinkCard text={m.result()} image="/images/winner.webp" href={`/${locale}/${year}/result`} />
