@@ -28,7 +28,7 @@ export const notifyCreditsExhausted = async (payload: {
 
   const queryPreview = payload.query.slice(0, 80);
   const text = [
-    "Clef-flash daily neuron allocation may be exhausted.",
+    "Clef 2 daily neuron allocation may be exhausted.",
     `status: ${payload.status ?? "unknown"}`,
     `query: ${queryPreview}`,
     payload.requestId ? `requestId: ${payload.requestId}` : null,

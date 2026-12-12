@@ -83,7 +83,7 @@ const YEAR_SECTION_CRITERIA: Record<YearSection, string> = {
 };
 
 /**
- * Clef-flash に渡す質問を組み立てる。西暦は instructions に埋め込む。
+ * Clef 2 に渡す質問を組み立てる。西暦は instructions に埋め込む。
  *
  * Args:
  *   calendarYear: 実行時点の西暦。

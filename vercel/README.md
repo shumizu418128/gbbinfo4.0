@@ -1,6 +1,6 @@
 # サイト内検索 API（Vercel）
 
-Astro 静的サイトから `POST /api/search` を呼び、Cloudflare Workers AI の Clef-flash でハブページを選ぶ。
+Astro 静的サイトから `POST /api/search` を呼び、Cloudflare Workers AI の Clef 2 でハブページを選ぶ。
 
 ## セットアップ
 
