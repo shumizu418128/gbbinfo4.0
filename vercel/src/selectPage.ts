@@ -24,7 +24,7 @@ const calendarYearNow = (): number => new Date().getFullYear();
  * Choice の年キーを実際の開催年へ落とす。
  *
  * Args:
- *   selected: Clef-flash の year choice。
+ *   selected: Clef 2 の year choice。
  *   pageYear: リクエストの表示年。
  *   availableYears: カタログの年。
  *
@@ -52,7 +52,7 @@ const resolveYear = (
  * Args:
  *   lang: 表示言語。
  *   year: 解決した GBB 年。
- *   section: Clef-flash の section choice。
+ *   section: Clef 2 の section choice。
  *   allowYearFallback: 指定年にページが無いとき近い年へ寄せるか。
  *
  * Returns:
@@ -85,7 +85,7 @@ const buildPath = (
 };
 
 /**
- * Clef-flash でハブページを選ぶ。人名は participants へ寄せる。
+ * Clef 2 でハブページを選ぶ。人名は participants へ寄せる。
  *
  * Args:
  *   query: 検索クエリ。

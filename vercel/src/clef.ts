@@ -1,6 +1,6 @@
 import type { SearchQuestions } from "./questions.js";
 
-const MODEL_ID = "@cf/cloudflare/clef-flash";
+const MODEL_ID = "@cf/cloudflare/clef-2";
 const ATTEMPT_TIMEOUT_MS = 10_000;
 const QUOTA_ERROR_CODE = 3036;
 const CAPACITY_ERROR_CODE = 3040;
@@ -150,7 +150,7 @@ const postClef = async (
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "clef-flash",
+        model: "clef-2",
         state,
         questions,
       }),
@@ -188,7 +188,7 @@ const postClef = async (
 };
 
 /**
- * Clef-flash に state と質問を送り、判定を返す。
+ * Clef 2 に state と質問を送り、判定を返す。
  *
  * Args:
  *   state: 検索クエリと表示中の言語・年。
