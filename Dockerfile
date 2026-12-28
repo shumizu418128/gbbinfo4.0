@@ -1,7 +1,7 @@
 # Render / GHA: ソースから SSG ビルドして nginx で配信する。
 # Vite content hash を GHA（Pages へ上げる _astro）と Render で揃えるため、
 # どちらもこの Dockerfile の build ステージ（Alpine）だけで astro build する。
-FROM node:24.22.1-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack enable pnpm
