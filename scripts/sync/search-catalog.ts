@@ -3,7 +3,7 @@
  * 出場者詳細ページは含めない。
  *
  * Usage:
- *   npm run sync:search-catalog
+ *   pnpm run sync:search-catalog
  */
 
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";

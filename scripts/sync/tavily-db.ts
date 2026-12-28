@@ -3,9 +3,9 @@
  * Supabase Tavily テーブルへ upsert する。翻訳（ja/ko）は DeepL API を使用。
  *
  * Usage:
- *   npm run sync:tavily:upload
- *   npm run sync:tavily:upload -- --force
- *   npm run sync:tavily:upload -- --force --name "Sora'"
+ *   pnpm run sync:tavily:upload
+ *   pnpm run sync:tavily:upload --force
+ *   pnpm run sync:tavily:upload --force --name "Sora'"
  */
 
 import { toTavilyCacheKey } from "../../shared/tavily/cache-key.ts";

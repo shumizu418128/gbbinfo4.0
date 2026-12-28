@@ -1,5 +1,16 @@
 {
   "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error",
+      "version": "11.25.0"
+    }
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "dev": "wrangler pages dev dist-pages --port 8788",
     "dev:public-only": "wrangler pages dev public --port 8788",

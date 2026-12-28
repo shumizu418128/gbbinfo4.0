@@ -34,12 +34,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+
+      - name: Setup pnpm
+        run: corepack enable pnpm
 
       - name: Install dependencies
         run: |
-          echo "::group::npm ci"
-          npm ci
+          echo "::group::pnpm install --frozen-lockfile"
+          pnpm install --frozen-lockfile
+          pnpm --dir cloudflare install --frozen-lockfile
           echo "::endgroup::"
 
       - name: Sync Tavily
@@ -49,13 +52,13 @@ jobs:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: |
           echo "::group::sync:tavily:upload"
-          npm run sync:tavily:upload
+          pnpm run sync:tavily:upload
           echo "::endgroup::"
 
       - name: Sync locales
         run: |
           echo "::group::sync:locales"
-          npm run sync:locales
+          pnpm run sync:locales
           echo "::endgroup::"
 
       - name: Sync build cache
@@ -68,7 +71,7 @@ jobs:
             exit 1
           fi
           echo "DATABASE_URL is set (length=${#DATABASE_URL})"
-          npm run sync:build-cache
+          pnpm run sync:build-cache
           echo "::endgroup::"
 
       # PR #31 失敗原因: ホスト (Ubuntu) の astro build と Render (Alpine) で
@@ -137,13 +140,12 @@ jobs:
       - name: Prepare Cloudflare Pages directory
         run: |
           echo "::group::assets:prepare"
-          npm run assets:prepare
+          pnpm run assets:prepare
           echo "::endgroup::"
 
       - name: Deploy assets + _astro to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: cloudflare
-          command: pages deploy dist-pages --project-name=gbbinfo-assets
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm run deploy

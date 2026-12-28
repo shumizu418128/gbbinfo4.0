@@ -17,16 +17,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: scripts/r2/package-lock.json
+
+      - name: Setup pnpm
+        run: corepack enable pnpm
 
       - name: Install R2 WebP script dependencies
         working-directory: scripts/r2
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Convert R2 images to WebP
         working-directory: scripts/r2
-        run: npx tsx convert-to-webp.ts
+        run: pnpm exec tsx convert-to-webp.ts
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

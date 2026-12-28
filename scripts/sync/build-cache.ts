@@ -3,10 +3,10 @@
  * astro build の前に実行される。
  *
  * Usage:
- *   npm run sync:build-cache
- *   npm run sync:build-cache -- --skip
- *   npm run sync:build-cache -- --skip-if-fresh
- *   npm run sync:build-cache -- --force
+ *   pnpm run sync:build-cache
+ *   pnpm run sync:build-cache --skip
+ *   pnpm run sync:build-cache --skip-if-fresh
+ *   pnpm run sync:build-cache --force
  */
 
 import { closeDb } from "@shared/db/client.js";

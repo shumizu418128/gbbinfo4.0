@@ -67,7 +67,7 @@ GitHub Actions が **毎日 JST 03:00** に `gbbinfo-avatar-cache` 内の非 Web
 - ワークフロー: [.github/workflows/convert-r2-webp.yml](../.github/workflows/convert-r2-webp.yml)
 - CI 依存関係: [`scripts/r2/package.json`](../scripts/r2/package.json)（sharp / S3 SDK / tsx のみ。ルート Astro スタックは使わない）
 - 手動実行: GitHub → **Actions** → **Convert R2 images to WebP** → **Run workflow**
-- ローカル実行: `npm run r2:convert-webp`（`.env` に R2 認証情報が必要）
+- ローカル実行: `pnpm run r2:convert-webp`（`.env` に R2 認証情報が必要）
 
 変換対象は R2 バケットのみ。`cloudflare/public/` の静的画像は対象外。
 
@@ -96,8 +96,8 @@ GET /avatar?name=SHAH&platform=youtube&url=https%3A%2F%2F...&method=ogImage
 |------|------|
 | DevTools | Network → `/avatar` → Response Headers の `X-Avatar-Error-Reason` / `X-Avatar-Error-Detail` |
 | debug モード | 同じ URL に `&debug=1` を付けてブラウザで開く → JSON が返る（Origin チェックをスキップ） |
-| CLI tail | `cd cloudflare && npx wrangler pages deployment tail --project-name=gbbinfo-assets --format pretty` を起動してからページを再読み込み |
-| ローカル | `npm run assets:dev` → ターミナルに `[avatar]` ログが出る |
+| CLI tail | `cd cloudflare && pnpm exec wrangler pages deployment tail --project-name=gbbinfo-assets --format pretty` を起動してからページを再読み込み |
+| ローカル | `pnpm run assets:dev` → ターミナルに `[avatar]` ログが出る |
 
 Dashboard の Logs は **Live** タブ（リアルタイムのみ、Pages は保存ログ非対応）。`wrangler pages deployment tail` が確実。
 
@@ -111,13 +111,13 @@ R2 ダッシュボードから直接アップロードすると `avatars/NAME.jp
 
 1. シークレット生成（例）: `openssl rand -hex 32`
 2. Cloudflare Dashboard → Workers & Pages → `gbbinfo-assets` → Settings → Environment variables → Production に `AVATAR_UPLOAD_SECRET` を **Encrypted** で登録
-3. ローカル `.env` に同じ値を設定（`npm run r2:upload-avatar` 用）
+3. ローカル `.env` に同じ値を設定（`pnpm run r2:upload-avatar` 用）
 4. ローカル wrangler dev 用: `cloudflare/.dev.vars.example` を `cloudflare/.dev.vars` にコピーして同値を設定
 
 ### アップロード
 
 ```bash
-npm run r2:upload-avatar -- --name "Shah" --file ./shah-avatar.jpg
+pnpm run r2:upload-avatar --name "Shah" --file ./shah-avatar.jpg
 ```
 
 curl の例:
@@ -135,7 +135,7 @@ curl -X POST "https://gbbinfo-assets.pages.dev/avatar/upload" \
 
 - 対応形式: JPEG / PNG / WebP / GIF（最大 5MB）
 - アップロード直後は元形式のまま。日次 WebP 変換バッチで `image/webp` に上書きされる（キーは変わらない）
-- 本番 R2 へのローカル dev テスト: `npm run assets:dev -- --remote`（`cloudflare/.dev.vars` に secret 必須）
+- 本番 R2 へのローカル dev テスト: `pnpm run assets:dev --remote`（`cloudflare/.dev.vars` に secret 必須）
 
 ## サイト臨時お知らせ（`/announcement`）
 
@@ -186,7 +186,7 @@ curl -X PUT "https://gbbinfo-assets.pages.dev/announcement" \
 
 ## ローカル開発
 
-**パターン A（推奨）**: `.env` に本番 Pages URL を設定して `npm run dev`
+**パターン A（推奨）**: `.env` に本番 Pages URL を設定して `pnpm run dev`
 
 ```env
 PUBLIC_ASSET_BASE_URL=https://gbbinfo-assets.pages.dev
@@ -196,11 +196,11 @@ PUBLIC_ASSET_BASE_URL=https://gbbinfo-assets.pages.dev
 
 ```bash
 # terminal 1
-npm run assets:dev    # http://127.0.0.1:8788（/avatar も利用可、R2 はローカルシミュレーション）
+pnpm run assets:dev    # http://127.0.0.1:8788（/avatar も利用可、R2 はローカルシミュレーション）
 
 # terminal 2（.env）
 PUBLIC_ASSET_BASE_URL=http://127.0.0.1:8788
-npm run dev
+pnpm run dev
 ```
 
 ## 関連

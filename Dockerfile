@@ -1,11 +1,11 @@
 # Render / GHA: ソースから SSG ビルドして nginx で配信する。
 # Vite content hash を GHA（Pages へ上げる _astro）と Render で揃えるため、
 # どちらもこの Dockerfile の build ステージ（Alpine）だけで astro build する。
-# package-lock.json に固定した依存ツリーを厳密に使うため npm ci を使う。
 FROM node:24.22.1-alpine AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN corepack enable pnpm
+RUN pnpm install --frozen-lockfile
 COPY . .
 ARG PUBLIC_ASSET_BASE_URL
 ARG PUBLIC_SITE_URL
@@ -21,7 +21,7 @@ ENV PUBLIC_SEARCH_API_URL=$PUBLIC_SEARCH_API_URL
 ENV RENDER_EXTERNAL_URL=$RENDER_EXTERNAL_URL
 ENV DATABASE_URL=$DATABASE_URL
 ENV DEPLOY_ENV=$DEPLOY_ENV
-RUN npm run build
+RUN pnpm run build
 
 # GHA が Pages へ上げる dist を書き出す用（docker build --target export -o ...）
 FROM scratch AS export
