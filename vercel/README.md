@@ -6,12 +6,13 @@ Astro 静的サイトから `POST /api/search` を呼び、Cloudflare Workers AI
 
 ```bash
 cd vercel
-npm install
-npx vercel link
-npx vercel env add CLOUDFLARE_ACCOUNT_ID
-npx vercel env add CLOUDFLARE_API_TOKEN
-npx vercel env add GOOGLE_SHEET_CREDENTIALS
-npx vercel env add GOOGLE_SHEETS_URL
+corepack enable pnpm
+pnpm install --frozen-lockfile
+pnpm dlx vercel link
+pnpm dlx vercel env add CLOUDFLARE_ACCOUNT_ID
+pnpm dlx vercel env add CLOUDFLARE_API_TOKEN
+pnpm dlx vercel env add GOOGLE_SHEET_CREDENTIALS
+pnpm dlx vercel env add GOOGLE_SHEETS_URL
 ```
 
 Root Directory は `vercel` にする。`GOOGLE_SHEET_CREDENTIALS` は gbbinfo3.0 と同じサービスアカウント JSON（`type` / `project_id` / `private_key` / `client_email` 一式）を **1 行の JSON 文字列** として貼る。`GOOGLE_SHEETS_URL` はブック `gbbinfo` のドキュメント URL（`https://docs.google.com/spreadsheets/d/...`）をそのまま貼る。ログはシート `typesafe` へ追記する。`CLOUDFLARE_API_TOKEN` は **Workers AI Read** が必要で、Pages デプロイ用の Edit Cloudflare Workers トークンとは別に作る。無料枠はアカウント共有で 1 日 10,000 Neurons。
@@ -35,7 +36,7 @@ Root Directory は `vercel` にする。`GOOGLE_SHEET_CREDENTIALS` は gbbinfo3.
 
 ```bash
 cd vercel
-npx vercel dev --listen 3000
+pnpm dlx vercel dev --listen 3000
 ```
 
 Astro 側は `PUBLIC_SEARCH_API_URL=http://localhost:3000`。
@@ -43,5 +44,5 @@ Astro 側は `PUBLIC_SEARCH_API_URL=http://localhost:3000`。
 カタログ更新:
 
 ```bash
-npm run sync:search-catalog
+pnpm run sync:search-catalog
 ```

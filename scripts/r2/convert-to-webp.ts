@@ -2,7 +2,7 @@
  * R2 バケット内の非 WebP 画像を WebP に変換して同一キーで上書きする。
  *
  * Usage:
- *   npm run r2:convert-webp
+ *   pnpm run r2:convert-webp
  *
  * 環境変数:
  *   CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY

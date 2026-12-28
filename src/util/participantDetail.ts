@@ -279,7 +279,7 @@ export const getParticipantDetailStaticPaths = async () => {
   if (!store) {
     if (!isDev) {
       throw new Error(
-        "Build cache not found. Run npm run sync:build-cache before astro build.",
+        "Build cache not found. Run pnpm run sync:build-cache before astro build.",
       );
     }
 

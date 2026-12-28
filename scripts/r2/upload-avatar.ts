@@ -2,7 +2,7 @@
  * 本番 Cloudflare Pages の /avatar/upload へアバター画像をアップロードする。
  *
  * Usage:
- *   npm run r2:upload-avatar -- --name SHAH --file ./avatar.jpg
+ *   pnpm run r2:upload-avatar --name SHAH --file ./avatar.jpg
  *
  * 環境変数:
  *   AVATAR_UPLOAD_SECRET（必須）
@@ -47,7 +47,7 @@ const parseArgs = (): UploadArgs => {
 
   if (!name || !filePath) {
     throw new Error(
-      "Usage: npm run r2:upload-avatar -- --name SHAH --file ./avatar.jpg",
+      "Usage: pnpm run r2:upload-avatar --name SHAH --file ./avatar.jpg",
     );
   }
 

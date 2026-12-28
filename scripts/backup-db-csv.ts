@@ -3,8 +3,8 @@
  * origin/main からブランチを切って PR を作成する。
  *
  * Usage:
- *   npm run backup:db
- *   npm run backup:db -- --no-pr
+ *   pnpm run backup:db
+ *   pnpm run backup:db --no-pr
  */
 
 import { spawnSync } from "node:child_process";

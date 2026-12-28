@@ -42,59 +42,69 @@ gbbinfo3.0 の Flask/Jinja 実装を、Render.com（Docker）上の **Astro 静�
 
 ## 開発コマンド
 
+Node.js 24 と pnpm 11.25.0 を使用する。各プロジェクトの `devEngines.packageManager` で npm の install / run を拒否する。npm から切り替える場合は、既存の `node_modules` を各ディレクトリで退避してからインストールする。
+
 ```bash
+# pnpm が未導入の場合（Node.js 24 付属の Corepack）
+corepack enable pnpm
+
 # 依存関係のインストール
-npm install
+pnpm install --frozen-lockfile
+
+# 必要なサブプロジェクトのみ個別にインストール
+pnpm --dir cloudflare install --frozen-lockfile  # Wrangler を使う場合
+pnpm --dir vercel install --frozen-lockfile      # 検索 API
+pnpm --dir scripts/r2 install --frozen-lockfile  # R2 単独実行用
 
 # ローカル開発（locales 同期 → build-cache 同期 → astro dev）
-npm run dev
+pnpm run dev
 
 # 本番ビルド（locales → build-cache → search-catalog → astro build）
-npm run build
+pnpm run build
 
 # ビルド成果物のプレビュー
-npm run preview
+pnpm run preview
 
 # 型チェック
-npm run typecheck
+pnpm run typecheck
 
 # 静的アセットのローカル配信（http://127.0.0.1:8788、画像のみ）
-npm run assets:dev
+pnpm run assets:dev
 
 # 本番相当: dist/_astro を合成してローカル Pages エミュレータで配信
-npm run assets:dev:with-astro
+pnpm run assets:dev:with-astro
 
 # ローカル検証用: public + /_astro を合成して Pages 相当をデプロイ（本番正規経路ではない）
-npm run assets:deploy
+pnpm run assets:deploy
 ```
 
 ### 補助スクリプト
 
 ```bash
 # languageLabels.ts → project.inlang/settings.json へロケールを同期（dev / build で自動実行）
-npm run sync:locales
+pnpm run sync:locales
 
 # Supabase → ビルド用スナップショット（.cache/build/）へ一括ダウンロード（dev / build で自動実行）
-npm run sync:build-cache
+pnpm run sync:build-cache
 
 # Supabase 同期をスキップ（dev で自動付与。既存 .cache/build/ をそのまま利用）
-npm run sync:build-cache -- --skip
+pnpm run sync:build-cache --skip
 
 # 検索ハブカタログを vercel/data/page-catalog.json へ書き出す
-npm run sync:search-catalog
+pnpm run sync:search-catalog
 
 # Tavily 検索結果を Supabase へ upload（要 DATABASE_URL, Tavily / DeepL API キー）
-npm run sync:tavily:upload
+pnpm run sync:tavily:upload
 
 # Supabase Tavily テーブル → ローカルキャッシュ（.cache/tavily/）へ download
-npm run sync:tavily:download
+pnpm run sync:tavily:download
 ```
 
 ## デプロイ（GitHub Actions CI → Render After CI）
 
 `main` への push で **GitHub Actions が CI ゲート**（Tavily + build-cache + **Dockerfile export で `_astro` を Pages へ公開**）になり、成功後に Render が **同じ Dockerfile** でフルビルドして **GBBinfo** をデプロイします（Auto-Deploy: After CI Checks Pass）。
 
-HTML 内の JS/CSS は `build.assetsPrefix` により `PUBLIC_ASSET_BASE_URL`（Pages）を指す。Render イメージから `/_astro` は削除する。`npm run dev` の開発体験は従来どおり（assetsPrefix は production build のみ）。
+HTML 内の JS/CSS は `build.assetsPrefix` により `PUBLIC_ASSET_BASE_URL`（Pages）を指す。Render イメージから `/_astro` は削除する。`pnpm run dev` の開発体験は従来どおり（assetsPrefix は production build のみ）。
 
 ```mermaid
 flowchart LR

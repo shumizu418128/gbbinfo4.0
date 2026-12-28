@@ -6,14 +6,14 @@
 
 ```mermaid
 flowchart TB
-  subgraph devFlow [npm run dev]
+  subgraph devFlow [pnpm run dev]
     L1[sync:locales]
     B1["sync:build-cache --skip"]
     D[astro dev]
     L1 --> B1 --> D
   end
 
-  subgraph buildFlow [npm run build]
+  subgraph buildFlow [pnpm run build]
     L2[sync:locales]
     B2[sync:build-cache]
     S2[sync:search-catalog]
@@ -59,7 +59,7 @@ flowchart TB
 - **帯域**: ファイル書き込みのみ
 
 ```bash
-npm run sync:locales
+pnpm run sync:locales
 ```
 
 ---
@@ -89,13 +89,13 @@ Supabase から SSG 用データを **一括取得** し、`.cache/build/snapsho
 
 ```bash
 # 本番ビルド相当（build から自動実行）
-npm run sync:build-cache
+pnpm run sync:build-cache
 
 # 開発用（dev から自動実行。データが古くてもよい前提）
-npm run sync:build-cache -- --skip
+pnpm run sync:build-cache --skip
 
 # 手動で最新 DB 反映したいとき
-npm run sync:build-cache
+pnpm run sync:build-cache
 ```
 
 - **必要な環境変数**: `DATABASE_URL`（`--skip` 時は不要）
@@ -116,8 +116,8 @@ npm run sync:build-cache
 - **必要な環境変数**: `DATABASE_URL`, `TAVILY_API_KEY`, `DEEPL_API_KEY`
 
 ```bash
-npm run sync:tavily:upload
-npm run sync:tavily:upload -- --force   # 既存 answer があっても再取得
+pnpm run sync:tavily:upload
+pnpm run sync:tavily:upload --force   # 既存 answer があっても再取得
 ```
 
 ---
@@ -132,38 +132,38 @@ Supabase `Tavily` テーブルから `.cache/tavily/{cache_key}.json` へ downlo
 - **必要な環境変数**: `DATABASE_URL`
 
 ```bash
-npm run sync:tavily:download
-npm run sync:tavily:download -- --force
+pnpm run sync:tavily:download
+pnpm run sync:tavily:download --force
 ```
 
 Tavily データ更新の典型フロー:
 
-1. `npm run sync:tavily:upload` — Supabase へ upload
-2. `npm run sync:tavily:download` — ローカル dev 用キャッシュを download（dev で Tavily を見る場合）
-3. `npm run sync:build-cache` — 本番ビルド用スナップショットを更新
+1. `pnpm run sync:tavily:upload` — Supabase へ upload
+2. `pnpm run sync:tavily:download` — ローカル dev 用キャッシュを download（dev で Tavily を見る場合）
+3. `pnpm run sync:build-cache` — 本番ビルド用スナップショットを更新
 
 ---
 
 ## `dev`
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 内部で順に実行:
 
 1. `sync:locales`
-2. `sync:build-cache -- --skip` — Supabase に触れず、既存 `.cache/build/` を利用
+2. `sync:build-cache --skip` — Supabase に触れず、既存 `.cache/build/` を利用
 3. `astro dev`
 
-開発中は DB 帯域を消費しない設計。Participant 等の表示データが古い場合は `npm run sync:build-cache` を手動実行する。
+開発中は DB 帯域を消費しない設計。Participant 等の表示データが古い場合は `pnpm run sync:build-cache` を手動実行する。
 
 ---
 
 ## `build`
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 内部で順に実行:
@@ -173,7 +173,7 @@ npm run build
 3. `sync:search-catalog` — ハブページ一覧を `vercel/data/page-catalog.json` へ書く
 4. `astro build` — 静的 HTML を `dist/` に生成
 
-デプロイ経路では、GHA CI が `sync:tavily:upload` → `sync:locales` → `sync:build-cache` を実行し、成功後に Render（`gbbinfo`）が Git 連携の Dockerfile で `npm run build`（locales → build-cache → search-catalog → `astro build`）を行う（After CI Checks Pass）。SSG は Render のみ。詳細は [README.md](../README.md) のデプロイ節を参照。
+デプロイ経路では、GHA CI が `sync:tavily:upload` → `sync:locales` → `sync:build-cache` を実行し、成功後に Render（`gbbinfo`）が Git 連携の Dockerfile で `pnpm run build`（locales → build-cache → search-catalog → `astro build`）を行う（After CI Checks Pass）。SSG は Render のみ。詳細は [README.md](../README.md) のデプロイ節を参照。
 
 ---
 
@@ -181,13 +181,13 @@ npm run build
 
 | やりたいこと | 実行するコマンド |
 |---|---|
-| 通常のローカル開発 | `npm run dev` |
-| DB の最新出場者を dev で見たい | `npm run sync:build-cache` → `npm run dev` |
-| 本番デプロイ前の確認 | `npm run build` |
-| 言語を追加した | `languageLabels.ts` 編集 → `npm run dev` または `npm run build`（locales 同期は自動） |
+| 通常のローカル開発 | `pnpm run dev` |
+| DB の最新出場者を dev で見たい | `pnpm run sync:build-cache` → `pnpm run dev` |
+| 本番デプロイ前の確認 | `pnpm run build` |
+| 言語を追加した | `languageLabels.ts` 編集 → `pnpm run dev` または `pnpm run build`（locales 同期は自動） |
 | Tavily 表示を dev で確認したい | `sync:tavily:download`（必要なら先に `sync:tavily:upload`） |
 | Tavily データを更新しつつ本番デプロイ | `main` へ push（GHA CI → Render After CI） |
-| Tavily だけ手動更新 | `npm run sync:tavily:upload` |
+| Tavily だけ手動更新 | `pnpm run sync:tavily:upload` |
 
 ---
 

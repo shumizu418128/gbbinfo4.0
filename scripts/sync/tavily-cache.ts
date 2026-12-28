@@ -3,9 +3,9 @@
  * dev 時の参加者詳細表示は `.cache/tavily/{cache_key}.json` を参照する。
  *
  * Usage:
- *   npm run sync:tavily:download
- *   npm run sync:tavily:download -- --force
- *   npm run sync:tavily:download -- --force --name "Sora'"
+ *   pnpm run sync:tavily:download
+ *   pnpm run sync:tavily:download --force
+ *   pnpm run sync:tavily:download --force --name "Sora'"
  *
  * ローカルキャッシュ: .cache/tavily/{cache_key}.json（gitignore 済み）
  */
