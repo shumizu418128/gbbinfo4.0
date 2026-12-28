@@ -4,7 +4,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "onFail": "error",
+      "onFail": "download",
       "version": "11.25.0"
     }
   },
