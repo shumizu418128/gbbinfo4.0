@@ -2,11 +2,8 @@ import { LinkCard } from "~/components/LinkCard.js";
 import { PostIt } from "~/components/PostIt.js";
 import type { SupportedLanguage } from "~/constants/languageLabels.js";
 import {
-  CREW,
   GBB,
   LOOPSTATION,
-  PRODUCER,
-  SHOWCASE,
   SOLO,
   TAG_TEAM,
   WILDCARD,
@@ -29,8 +26,6 @@ const PLAYLISTS: PlaylistItem[] = [
   { label: LOOPSTATION, playlistId: null, deadline: "2/20" },
   { label: SOLO, playlistId: null, deadline: "2/21" },
   { label: TAG_TEAM, playlistId: null, deadline: "2/27" },
-  { label: CREW, playlistId: null, deadline: null },
-  { label: `${SHOWCASE} ${PRODUCER}`, playlistId: null, deadline: null },
 ];
 
 export const WildcardsContent = ({ locale, year }: WildcardsContentProps) => {
