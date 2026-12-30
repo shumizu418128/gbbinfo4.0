@@ -56,14 +56,6 @@ export const TopContent = ({ locale, yearWithCountry }: TopContentProps) => {
               {m.wildcard_list({ Wildcard: WILDCARD })}
             </a>
           </li>
-          <li>
-            <a
-              href={`/${locale}/${year}/studio_competition`}
-              className={anchorClass}
-            >
-              Studio Competition
-            </a>
-          </li>
         </ul>
       </div>
 
