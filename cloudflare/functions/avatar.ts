@@ -170,14 +170,15 @@ export const onRequestGet: PagesFunction<AvatarEnv> = async (context) => {
   const url = new URL(context.request.url);
   const debug = url.searchParams.get("debug") === "1";
 
-  if (!debug && !isAllowedAvatarRequestOrigin(context.request)) {
-    console.error("[avatar]", {
-      reason: "forbidden_origin",
-      detail: "Origin/Referer not in allowlist",
-      origin: context.request.headers.get("Origin"),
-      referer: context.request.headers.get("Referer"),
-    });
-    return new Response("Forbidden", { status: 403 });
+  if (!isAllowedAvatarRequestOrigin(context.request)) {
+    return toAvatarErrorResponse(
+      {
+        reason: "forbidden_origin",
+        detail: "Origin/Referer not in allowlist",
+      },
+      403,
+      debug,
+    );
   }
 
   const name = parseAvatarName(url.searchParams.get("name"));
