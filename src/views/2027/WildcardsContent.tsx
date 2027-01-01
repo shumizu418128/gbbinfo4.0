@@ -23,9 +23,9 @@ type PlaylistItem = {
 };
 
 const PLAYLISTS: PlaylistItem[] = [
-  { label: LOOPSTATION, playlistId: null, deadline: null },
-  { label: SOLO, playlistId: null, deadline: null },
-  { label: TAG_TEAM, playlistId: null, deadline: null },
+  { label: LOOPSTATION, playlistId: null, deadline: "2/20" },
+  { label: SOLO, playlistId: null, deadline: "2/21" },
+  { label: TAG_TEAM, playlistId: null, deadline: "2/27" },
 ];
 
 export const WildcardsContent = ({ locale, year }: WildcardsContentProps) => {

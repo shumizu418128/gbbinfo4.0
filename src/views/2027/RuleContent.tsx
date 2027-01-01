@@ -10,11 +10,13 @@ type RuleContentProps = {
   year: number;
 };
 
-const WILDCARD_CATEGORIES = [LOOPSTATION, SOLO, TAG_TEAM];
+const WILDCARD_DEADLINES: [string, string][] = [
+  [LOOPSTATION, "2/20"],
+  [SOLO, "2/21"],
+  [TAG_TEAM, "2/27"],
+];
 
 export const RuleContent = ({ locale, year }: RuleContentProps) => {
-  const tba = m.rule_unknown();
-
   return (
     <main className="pt-16 pb-8 text-white" style={{ backgroundColor: "var(--background-color)" }}>
       <div className="mx-auto w-full max-w-2xl px-4">
@@ -40,7 +42,7 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
         <Table
           data={[
             [m.rule_col_category(), m.rule_submission_deadline()],
-            ...WILDCARD_CATEGORIES.map((label) => [label, tba] as [string, string]),
+            ...WILDCARD_DEADLINES,
           ]}
           textCenter
         />
