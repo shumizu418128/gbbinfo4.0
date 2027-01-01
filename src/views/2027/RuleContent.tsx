@@ -114,11 +114,6 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
             text={m.wildcard_result_and_participants({ Wildcard: WILDCARD })}
             href={`/${locale}/${year}/participants`}
           />
-          <LinkCard
-            text={m.rule_judges_list()}
-            image="/images/b4start.webp"
-            href={`/${locale}/${year}/judges`}
-          />
         </div>
 
         <RuleSectionHeading id="toc-section" className={tocSectionClass}>
@@ -215,6 +210,20 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
       </RuleSection>
 
       <RuleSection>
+        <RuleSectionHeading id="judges-section" scrollKey="judges">
+          {m.rule_judges_list()}
+        </RuleSectionHeading>
+        <p className={paragraphClass}>
+          {m.rule_judges_on_dedicated_page({ Wildcard: WILDCARD })}
+        </p>
+        <LinkCard
+          text={m.rule_judges_list()}
+          image="/images/b4start.webp"
+          href={`/${locale}/${year}/judges`}
+        />
+      </RuleSection>
+
+      <RuleSection>
         <RuleSectionHeading id="wildcard-rules-section" scrollKey="result_date">
           {m.rule_wildcard_deadline_title({ Wildcard: WILDCARD })}
         </RuleSectionHeading>
@@ -281,7 +290,7 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
           <SectionPlaceholder />
         </RuleSubSection>
 
-        <div id="judges-section" className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-8 flex flex-wrap gap-4">
           <LinkCard
             text={
               <span>
