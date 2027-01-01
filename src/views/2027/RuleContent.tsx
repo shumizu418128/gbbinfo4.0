@@ -114,6 +114,11 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
             text={m.wildcard_result_and_participants({ Wildcard: WILDCARD })}
             href={`/${locale}/${year}/participants`}
           />
+          <LinkCard
+            text={m.rule_judges_list()}
+            image="/images/b4start.webp"
+            href={`/${locale}/${year}/judges`}
+          />
         </div>
 
         <RuleSectionHeading id="toc-section" className={tocSectionClass}>
@@ -158,9 +163,6 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
           {m.rule_toc_notices()}
         </RuleSectionHeading>
         <SectionPlaceholder />
-        <p className={`${paragraphClass} text-(--secondary-text-color)`}>
-          {m.rule_ai_translation_notice()}
-        </p>
       </RuleSection>
 
       <RuleSection>
@@ -279,7 +281,7 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
           <SectionPlaceholder />
         </RuleSubSection>
 
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div id="judges-section" className="mt-8 flex flex-wrap gap-4">
           <LinkCard
             text={
               <span>
@@ -293,6 +295,7 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
           />
           <LinkCard
             text={m.rule_judges_list()}
+            image="/images/b4start.webp"
             href={`/${locale}/${year}/judges`}
             fullWidth
           />

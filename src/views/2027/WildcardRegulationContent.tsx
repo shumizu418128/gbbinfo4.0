@@ -105,6 +105,11 @@ export const WildcardRegulationContent = ({
             }
             href={`/${locale}/${year}/rule`}
           />
+          <LinkCard
+            text={m.rule_judges_list()}
+            image="/images/b4start.webp"
+            href={`/${locale}/${year}/judges`}
+          />
         </div>
 
         <h2 className={sectionClass}>{m.rule_toc()}</h2>
@@ -153,9 +158,6 @@ export const WildcardRegulationContent = ({
           {m.wildcard_reg_notices_p1_note({ Beatboxer: BEATBOXER })}
         </p>
         <SectionPlaceholder />
-        <p className={`${paragraphClass} text-(--secondary-text-color)`}>
-          {m.rule_ai_translation_notice()}
-        </p>
         {guideLinkCards(locale, year)}
       </RuleSection>
 
@@ -204,6 +206,19 @@ export const WildcardRegulationContent = ({
           {m.wildcard_avoid_disqualification()}
         </h2>
         <SectionPlaceholder />
+        <div className="mb-8 flex flex-wrap gap-4">
+          <LinkCard
+            text={
+              <span>
+                {m.rule_wildcard_judges({ Wildcard: WILDCARD })}
+                <br />
+                {m.rule_judges_list()}
+              </span>
+            }
+            href={`/${locale}/${year}/judges`}
+            fullWidth
+          />
+        </div>
         <p className="mb-8 text-center">
           {m.wildcard_reg_closing({ Wildcard: WILDCARD })}
           <br />
