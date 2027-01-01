@@ -95,7 +95,7 @@ GET /avatar?name=SHAH&platform=youtube&url=https%3A%2F%2F...&method=ogImage
 | 方法 | 手順 |
 |------|------|
 | DevTools | Network → `/avatar` → Response Headers の `X-Avatar-Error-Reason` / `X-Avatar-Error-Detail` |
-| debug モード | 同じ URL に `&debug=1` を付けてブラウザで開く → JSON が返る（Origin チェックをスキップ） |
+| debug モード | 許可された Origin/Referer から、同じ URL に `&debug=1` を付けて開く → 失敗時は JSON が返る（Origin チェックは常に有効） |
 | CLI tail | `cd cloudflare && pnpm exec wrangler pages deployment tail --project-name=gbbinfo-assets --format pretty` を起動してからページを再読み込み |
 | ローカル | `pnpm run assets:dev` → ターミナルに `[avatar]` ログが出る |
 
