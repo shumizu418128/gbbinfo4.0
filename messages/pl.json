@@ -420,6 +420,10 @@
   "wildcard_submit_once": "{Wildcard} można zgłosić tylko raz. Po zgłoszeniu nie można później przesłać innego {Wildcard}",
   "wildcard_submit_via_form": "Zgłoszenie przez formularz na oficjalnej stronie {Swissbeatbox}",
   "wildcard_unofficial_notice": "※To jest nieoficjalna lista. Mogą wystąpić duplikaty lub braki.",
+  "wildcard_reg_rules_pending": "Szczegółowe zasady {Wildcard} od Swissbeatbox nie zostały jeszcze opublikowane. Ta strona zostanie zaktualizowana po oficjalnym ogłoszeniu.",
+  "wildcard_reg_exception_markovich": "Podczas 7 To Smoke na GBB26 błąd organizatorów niesłusznie pozbawił Markovicha szansy na zwycięstwo; wynik to 2. miejsce. W ramach rekompensaty przyznano mu udział w GBB2027.",
+  "wildcard_reg_source_pending": "Oficjalne źródło (Swissbeatbox): zostanie dodane po publikacji",
+  "wildcard_reg_section_tba": "Szczegóły zostaną opublikowane po oficjalnym ogłoszeniu.",
   "withdrawn_list": "Lista wycofań",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }

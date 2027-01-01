@@ -420,6 +420,10 @@
   "wildcard_submit_once": "{Wildcard}只能提交一次。一旦提交，之后不能再提交其他{Wildcard}",
   "wildcard_submit_via_form": "通过{Swissbeatbox}官方网站上的申请表提交",
   "wildcard_unofficial_notice": "*此为非官方列表，可能存在重复或遗漏。",
+  "wildcard_reg_rules_pending": "Swissbeatbox 尚未公布 {Wildcard} 详细规则。官方发布后本页将更新。",
+  "wildcard_reg_exception_markovich": "GBB26 的 7 To Smoke 进行中，因运营失误 Markovich 被不当剥夺夺冠机会，结果为第二名。作为补偿措施，已认可其参加 GBB2027。",
+  "wildcard_reg_source_pending": "出处（Swissbeatbox 官方）：发布后补充",
+  "wildcard_reg_section_tba": "详情将在官方发布后刊载。",
   "withdrawn_list": "退赛者名单",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }

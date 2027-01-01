@@ -420,6 +420,10 @@
   "wildcard_submit_once": "A {Wildcard} csak egyszer nyújtható be. Miután beadtad, később nem nyújthatsz be másik {Wildcard}-ot",
   "wildcard_submit_via_form": "Küldd be a {Swissbeatbox} hivatalos weboldalán található jelentkezési űrlapon",
   "wildcard_unofficial_notice": "※Ez egy nem hivatalos lista. Előfordulhatnak duplikációk vagy hiányosságok.",
+  "wildcard_reg_rules_pending": "A Swissbeatbox részletes {Wildcard} szabályai még nem jelentek meg. Ez az oldal a hivatalos közlemény után frissül.",
+  "wildcard_reg_exception_markovich": "A GBB26 7 To Smoke alatt szervezési hiba miatt Markovichtól méltánytalanul elvették a győzelem esélyét; az eredmény a 2. hely lett. Kárpótlásként részt vehet a GBB2027-en.",
+  "wildcard_reg_source_pending": "Hivatalos forrás (Swissbeatbox): közzététel után kerül fel",
+  "wildcard_reg_section_tba": "A részletek a hivatalos közlemény után kerülnek közzétételre.",
   "withdrawn_list": "Visszalépők listája",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }
