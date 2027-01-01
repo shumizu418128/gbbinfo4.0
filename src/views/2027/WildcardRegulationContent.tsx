@@ -6,7 +6,7 @@ import type { SupportedLanguage } from "~/constants/languageLabels.js";
 import {
   BEATBOX,
   BEATBOXER,
-  CREW,
+  LEGACY_BATTLE,
   LOOPSTATION,
   SEVEN_TO_SMOKE,
   SOLO,
@@ -43,11 +43,9 @@ const tbaCell = m.rule_unknown();
 const categoryCountRows: string[][] = [
   [SOLO, tbaCell],
   [LOOPSTATION, tbaCell],
-  [CREW, tbaCell],
   [TAG_TEAM, tbaCell],
-  ["SHOWCASE\n(producer)", tbaCell],
-  ["SHOWCASE\n(loopstation)", tbaCell],
-  ["SHOWCASE\n(solo)", tbaCell],
+  [LEGACY_BATTLE, tbaCell],
+  [m.rule_category_showcases(), tbaCell],
 ];
 
 const categoryRuleRows: string[][] = [
