@@ -110,6 +110,10 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
             text={m.wildcard_list({ Wildcard: WILDCARD })}
             href={`/${locale}/${year}/wildcards`}
           />
+          <LinkCard
+            text={m.wildcard_result_and_participants({ Wildcard: WILDCARD })}
+            href={`/${locale}/${year}/participants`}
+          />
         </div>
 
         <RuleSectionHeading id="toc-section" className={tocSectionClass}>
@@ -287,22 +291,14 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
             href={`/${locale}/${year}/wildcard_regulation`}
             fullWidth
           />
+          <LinkCard
+            text={m.rule_judges_list()}
+            href={`/${locale}/${year}/judges`}
+            fullWidth
+          />
         </div>
       </RuleSection>
 
-      <RuleSection>
-        <RuleSectionHeading id="judges-section" scrollKey="judges">
-          {m.rule_judges_list()}
-        </RuleSectionHeading>
-        <p className={paragraphClass}>
-          {m.rule_judges_on_dedicated_page({ Wildcard: WILDCARD })}
-        </p>
-        <LinkCard
-          text={m.rule_judges_list()}
-          image="/images/b4start.webp"
-          href={`/${locale}/${year}/judges`}
-        />
-      </RuleSection>
     </main>
   );
 };
