@@ -420,6 +420,8 @@
   "wildcard_submit_once": "A {Wildcard} csak egyszer nyújtható be. Miután beadtad, később nem nyújthatsz be másik {Wildcard}-ot",
   "wildcard_submit_via_form": "Küldd be a {Swissbeatbox} hivatalos weboldalán található jelentkezési űrlapon",
   "wildcard_unofficial_notice": "※Ez egy nem hivatalos lista. Előfordulhatnak duplikációk vagy hiányosságok.",
+  "rule_judges_on_dedicated_page": "A főverseny és a {Wildcard} bíróságának listája külön oldalon érhető el.",
+  "rule_seeds_markovich_note": "A GBB26 7 To Smoke alatt szervezési hiba miatt olyan incidens történt, amelyben Markovichtól méltánytalanul elvették a győzelem esélyét. Kárpótlásként részt vehet a GBB 2027-en.",
   "withdrawn_list": "Visszalépők listája",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }

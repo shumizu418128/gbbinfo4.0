@@ -420,6 +420,8 @@
   "wildcard_submit_once": "Et {Wildcard} kan kun indsendes én gang. Når det er indsendt, kan man ikke senere indsende et andet {Wildcard}",
   "wildcard_submit_via_form": "Indsend via ansøgningsformularen på {Swissbeatbox}s officielle hjemmeside",
   "wildcard_unofficial_notice": "*Dette er en uofficiel liste. Der kan forekomme dubletter eller udeladelser.",
+  "rule_judges_on_dedicated_page": "Listen over dommere for main event og {Wildcard} findes på en dedikeret side.",
+  "rule_seeds_markovich_note": "Under 7 To Smoke ved GBB26 forårsagede en organisationsfejl en hændelse, hvor Markovich uretmæssigt blev frataget en mulighed for at vinde. Som kompensation er deltagelse i GBB 2027 blevet tildelt.",
   "withdrawn_list": "Liste over udtrædelser",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }
