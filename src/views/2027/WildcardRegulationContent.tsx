@@ -100,8 +100,8 @@ export const WildcardRegulationContent = ({
           />
           <LinkCard
             text={m.rule_judges_list()}
-            image="/images/b4start.webp"
             href={`/${locale}/${year}/judges`}
+            fullWidth
           />
         </div>
 

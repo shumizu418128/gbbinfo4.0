@@ -6,6 +6,7 @@ import { Table } from "~/components/Table.js";
 import type { ParticipantWithRelations } from "~/db/participant.js";
 import type { SupportedLanguage } from "~/constants/languageLabels.js";
 import {
+  BEATBOX,
   BEATBOXER,
   LOOPSTATION,
   SOLO,
@@ -180,7 +181,18 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
         <RuleSectionHeading id="notices-section">
           {m.rule_toc_notices()}
         </RuleSectionHeading>
-        <SectionPlaceholder />
+        <p className={paragraphClass}>
+          {m.rule_notices_p1({ Beatbox: BEATBOX })}
+          <br />
+          {m.rule_notices_p1_note()}
+          <strong>{m.rule_notices_p1_strong()}</strong>
+        </p>
+        <p className={paragraphClass}>
+          {m.rule_notices_p2()}
+          <br />
+          {m.rule_notices_p2_prefix({ Wildcard: WILDCARD })}
+          <strong className="text-red-500">{m.rule_notices_p2_strong()}</strong>
+        </p>
       </RuleSection>
 
       <RuleSection>
@@ -272,8 +284,8 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
         </p>
         <LinkCard
           text={m.rule_judges_list()}
-          image="/images/b4start.webp"
           href={`/${locale}/${year}/judges`}
+          fullWidth
         />
       </RuleSection>
 
@@ -349,7 +361,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
           />
           <LinkCard
             text={m.rule_judges_list()}
-            image="/images/b4start.webp"
             href={`/${locale}/${year}/judges`}
             fullWidth
           />
