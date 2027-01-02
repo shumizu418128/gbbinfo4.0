@@ -421,10 +421,7 @@
   "wildcard_submit_via_form": "Esita {Swissbeatbox}i ametlikul veebilehel oleva taotlusvormi kaudu",
   "wildcard_unofficial_notice": "*See on mitteametlik nimekiri. Võib esineda dubleerimist või puudujääke.",
   "rule_judges_on_dedicated_page": "Põhivõistluse ja {Wildcard} kohtunike nimekiri on eraldi lehel.",
-  "wildcard_reg_rules_pending": "Swissbeatboxi üksikasjalikud {Wildcard} reeglid pole veel avaldatud. Seda lehte uuendatakse pärast ametlikku teadaannet.",
   "rule_seeds_markovich_note": "GBB26 7 To Smoke'i ajal põhjustas korralduslik viga juhtumi, mille käigus võeti Markovichilt ebaõiglaselt võiduvõimalus. Hüvitisena on talle antud osalemine GBB 2027-s.",
-  "wildcard_reg_source_pending": "Ametlik allikas (Swissbeatbox): lisatakse pärast avaldamist",
-  "wildcard_reg_section_tba": "Üksikasjad avaldatakse pärast ametlikku teadaannet.",
   "withdrawn_list": "Loobujate nimekiri",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }

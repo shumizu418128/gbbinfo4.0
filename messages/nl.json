@@ -421,10 +421,7 @@
   "wildcard_submit_via_form": "Indienen via het aanmeldformulier op de officiële website van {Swissbeatbox}",
   "wildcard_unofficial_notice": "※Dit is een onofficiële lijst. Er kunnen duplicaten of ontbrekende items zijn.",
   "rule_judges_on_dedicated_page": "De lijst met juryleden voor het main event en de {Wildcard} staat op een aparte pagina.",
-  "wildcard_reg_rules_pending": "Gedetailleerde {Wildcard}-regels van Swissbeatbox zijn nog niet gepubliceerd. Deze pagina wordt bijgewerkt zodra het officiële bericht er is.",
   "rule_seeds_markovich_note": "Tijdens de 7 To Smoke van GBB26 ontstond door een organisatiefout een incident waarbij Markovich onterecht een kans op de winst werd ontnomen. Als compensatie is deelname aan GBB 2027 toegekend.",
-  "wildcard_reg_source_pending": "Officiële bron (Swissbeatbox): wordt na publicatie toegevoegd",
-  "wildcard_reg_section_tba": "Details worden gepubliceerd na het officiële bericht.",
   "withdrawn_list": "Lijst van terugtrekkingen",
   "$schema": "https://inlang.com/schema/inlang-message-format"
 }

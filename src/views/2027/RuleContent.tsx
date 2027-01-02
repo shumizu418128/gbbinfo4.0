@@ -7,10 +7,8 @@ import type { ParticipantWithRelations } from "~/db/participant.js";
 import type { SupportedLanguage } from "~/constants/languageLabels.js";
 import {
   BEATBOX,
-  BEATBOXER,
   LOOPSTATION,
   SOLO,
-  SWISSBEATBOX,
   TAG_TEAM,
   WILDCARD,
 } from "~/constants/i18nTerms.js";
@@ -109,36 +107,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
   return (
     <main className="bg-(--background-color) pt-16">
       <RuleSection>
-        <PostIt>
-          <p>{m.wildcard_reg_rules_pending({ Wildcard: WILDCARD })}</p>
-        </PostIt>
-
-        <p className={paragraphClass}>
-          {m.rule_intro({
-            year: String(year),
-            Wildcard: WILDCARD,
-            Swissbeatbox: SWISSBEATBOX,
-          })}
-          <br />
-          {m.rule_source_site()}：{m.wildcard_reg_source_pending()}
-        </p>
-
-        <div className="mb-8 flex flex-wrap gap-4">
-          <LinkCard
-            text={m.rule_wildcard_regulation_explanation({ Wildcard: WILDCARD })}
-            href={`/${locale}/${year}/wildcard_regulation`}
-            fullWidth
-          />
-          <LinkCard
-            text={m.wildcard_list({ Wildcard: WILDCARD })}
-            href={`/${locale}/${year}/wildcards`}
-          />
-          <LinkCard
-            text={m.wildcard_result_and_participants({ Wildcard: WILDCARD })}
-            href={`/${locale}/${year}/participants`}
-          />
-        </div>
-
         <RuleSectionHeading id="toc-section" className={tocSectionClass}>
           {m.rule_toc()}
         </RuleSectionHeading>
@@ -340,25 +308,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
           </RuleSubHeading>
           <p className={paragraphClass}>{m.rule_special_scoring()}</p>
         </RuleSubSection>
-
-        <div className="mt-8 flex flex-wrap gap-4">
-          <LinkCard
-            text={
-              <span>
-                {m.rule_for_beatboxers({ Beatboxer: BEATBOXER })}
-                <br />
-                {m.rule_wildcard_regulation_explanation({ Wildcard: WILDCARD })}
-              </span>
-            }
-            href={`/${locale}/${year}/wildcard_regulation`}
-            fullWidth
-          />
-          <LinkCard
-            text={m.rule_judges_list()}
-            href={`/${locale}/${year}/judges`}
-            fullWidth
-          />
-        </div>
       </RuleSection>
 
     </main>
