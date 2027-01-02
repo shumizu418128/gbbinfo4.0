@@ -422,7 +422,7 @@
   "wildcard_unofficial_notice": "※ 비공식 목록입니다. 중복·누락이 있을 수 있습니다.",
   "rule_judges_on_dedicated_page": "본전·{Wildcard} 심사위원 목록은 전용 페이지에서 확인할 수 있습니다.",
   "wildcard_reg_rules_pending": "Swissbeatbox의 {Wildcard} 상세 규정은 아직 공개되지 않았습니다. 공식 발표 후 이 페이지를 업데이트합니다.",
-  "wildcard_reg_exception_markovich": "GBB26 7 To Smoke 진행 중 운영 측 실수로 Markovich가 부당하게 우승 기회를 빼앗겨 결과는 2위였다. 이에 대한 보상 조치로 GBB2027 출전이 인정되었다.",
+  "rule_seeds_markovich_note": "GBB26 7 To Smoke 진행 중 운영의 실수로 Markovich가 부당하게 우승 기회를 빼앗기는 사태가 있었습니다. 이에 대한 보상 조치로 GBB 2027 출전이 인정되었습니다.",
   "wildcard_reg_source_pending": "출처(Swissbeatbox 공식): 공개 후 게재 예정",
   "wildcard_reg_section_tba": "자세한 내용은 공식 발표 후 게재 예정입니다.",
   "withdrawn_list": "기권자 목록",

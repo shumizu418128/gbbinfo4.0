@@ -74,10 +74,6 @@ export const WildcardRegulationContent = ({
           <p>{m.wildcard_reg_rules_pending({ Wildcard: WILDCARD })}</p>
         </PostIt>
 
-        <PostIt>
-          <p>{m.wildcard_reg_exception_markovich()}</p>
-        </PostIt>
-
         <p className={paragraphClass}>
           {m.rule_intro({
             year: String(year),

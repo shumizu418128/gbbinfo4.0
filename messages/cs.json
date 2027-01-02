@@ -422,7 +422,7 @@
   "wildcard_unofficial_notice": "*Toto je neoficiální seznam. Mohou se v něm vyskytovat duplicity nebo chybějící položky.",
   "rule_judges_on_dedicated_page": "Seznam rozhodčích hlavního programu a {Wildcard} je na samostatné stránce.",
   "wildcard_reg_rules_pending": "Podrobná pravidla {Wildcard} od Swissbeatbox zatím nejsou zveřejněna. Tato stránka bude po oficiálním oznámení aktualizována.",
-  "wildcard_reg_exception_markovich": "Během 7 To Smoke na GBB26 chyba organizace Markoviche neprávem připravila o šanci na vítězství; výsledek byl 2. místo. Jako náhrada mu byla přiznána účast na GBB2027.",
+  "rule_seeds_markovich_note": "Během 7 To Smoke na GBB26 způsobila chyba organizace incident, při kterém byl Markovich neprávem připraven o šanci na vítězství. Jako náhrada mu byla přiznána účast na GBB 2027.",
   "wildcard_reg_source_pending": "Oficiální zdroj (Swissbeatbox): bude doplněn po zveřejnění",
   "wildcard_reg_section_tba": "Podrobnosti budou zveřejněny po oficiálním oznámení.",
   "withdrawn_list": "Seznam odstoupení",

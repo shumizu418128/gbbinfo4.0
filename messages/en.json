@@ -422,7 +422,7 @@
   "wildcard_unofficial_notice": "※ This is an unofficial list. Duplicates or omissions may exist.",
   "rule_judges_on_dedicated_page": "See the dedicated page for main-event and {Wildcard} judges.",
   "wildcard_reg_rules_pending": "Detailed {Wildcard} rules from Swissbeatbox are not published yet. This page will be updated when the official announcement is available.",
-  "wildcard_reg_exception_markovich": "During GBB26 7 To Smoke, an organizer mistake unfairly deprived Markovich of a chance to win; the result was 2nd place. As compensation, participation in GBB2027 has been granted.",
+  "rule_seeds_markovich_note": "During GBB26 7 To Smoke, an organizer mistake caused an incident in which Markovich was unfairly deprived of a chance to win. As compensation, participation in GBB 2027 has been granted.",
   "wildcard_reg_source_pending": "Official source (Swissbeatbox): to be added after publication",
   "wildcard_reg_section_tba": "Details will be posted after the official announcement.",
   "withdrawn_list": "Withdrawn list",

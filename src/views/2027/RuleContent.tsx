@@ -117,9 +117,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
         <PostIt>
           <p>{m.wildcard_reg_rules_pending({ Wildcard: WILDCARD })}</p>
         </PostIt>
-        <PostIt>
-          <p>{m.wildcard_reg_exception_markovich()}</p>
-        </PostIt>
 
         <p className={paragraphClass}>
           {m.rule_intro({
@@ -216,6 +213,9 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
           {m.rule_seeds_title()}
         </RuleSectionHeading>
         <p className={paragraphClass}>{m.rule_seeds_intro()}</p>
+        <PostIt>
+          <p>{m.rule_seeds_markovich_note()}</p>
+        </PostIt>
         <ul className="mb-8 list-disc space-y-2 pl-8">
           <li>
             GBB {prevYear} {m.rule_top_winners()}

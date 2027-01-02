@@ -422,7 +422,7 @@
   "wildcard_unofficial_notice": "*Esta é uma lista não oficial. Pode haver duplicações ou omissões.",
   "rule_judges_on_dedicated_page": "A lista de jurados do main event e do {Wildcard} está numa página dedicada.",
   "wildcard_reg_rules_pending": "As regras detalhadas do {Wildcard} da Swissbeatbox ainda não foram publicadas. Esta página será atualizada quando houver o anúncio oficial.",
-  "wildcard_reg_exception_markovich": "Durante o 7 To Smoke do GBB26, um erro da organização privou injustamente Markovich de uma chance de vitória; o resultado foi o 2.º lugar. Como compensação, foi concedida a participação no GBB2027.",
+  "rule_seeds_markovich_note": "Durante o 7 To Smoke do GBB26, um erro da organização provocou um incidente em que Markovich foi privado injustamente de uma chance de vitória. Como compensação, foi concedida a participação no GBB 2027.",
   "wildcard_reg_source_pending": "Fonte oficial (Swissbeatbox): será adicionada após a publicação",
   "wildcard_reg_section_tba": "Os detalhes serão publicados após o anúncio oficial.",
   "withdrawn_list": "Lista de desistências",

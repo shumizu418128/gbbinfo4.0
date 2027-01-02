@@ -422,7 +422,7 @@
   "wildcard_unofficial_notice": "*此為非官方列表，可能存在重複或遺漏。",
   "rule_judges_on_dedicated_page": "正賽與 {Wildcard} 評委名單請見專用頁面。",
   "wildcard_reg_rules_pending": "Swissbeatbox 尚未公布 {Wildcard} 詳細規則。官方發布後本頁將更新。",
-  "wildcard_reg_exception_markovich": "GBB26 的 7 To Smoke 進行中，因營運失誤 Markovich 被不當剝奪奪冠機會，結果為第二名。作為補償措施，已認可其參加 GBB2027。",
+  "rule_seeds_markovich_note": "GBB26 的 7 To Smoke 進行中，因營運失誤發生了 Markovich 被不當剝奪奪冠機會的事故。作為補償措施，已認可其參加 GBB 2027。",
   "wildcard_reg_source_pending": "出處（Swissbeatbox 官方）：發布後補充",
   "wildcard_reg_section_tba": "詳情將在官方發布後刊載。",
   "withdrawn_list": "退賽者名單",
