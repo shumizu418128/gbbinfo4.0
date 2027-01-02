@@ -66,12 +66,6 @@ const RuleSubHeading = ({ children }: { children: ReactNode }) => (
   <h3 className={subSectionClass}>{children}</h3>
 );
 
-const SectionPlaceholder = () => (
-  <p className={`${paragraphClass} text-(--secondary-text-color)`}>
-    {m.wildcard_reg_section_tba()}
-  </p>
-);
-
 const unknown = () => m.rule_unknown();
 
 const countInCategories = (
@@ -342,9 +336,9 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
 
         <RuleSubSection>
           <RuleSubHeading>
-            {LOOPSTATION} / {SOLO} {m.rule_special_rules()}
+            Solo / Loopstation {m.rule_special_rules()}
           </RuleSubHeading>
-          <SectionPlaceholder />
+          <p className={paragraphClass}>{m.rule_special_scoring()}</p>
         </RuleSubSection>
 
         <div className="mt-8 flex flex-wrap gap-4">
