@@ -7,9 +7,7 @@ import type { ParticipantWithRelations } from "~/db/participant.js";
 import type { SupportedLanguage } from "~/constants/languageLabels.js";
 import {
   BEATBOXER,
-  LEGACY_BATTLE,
   LOOPSTATION,
-  SHOWCASE,
   SOLO,
   SWISSBEATBOX,
   TAG_TEAM,
@@ -75,14 +73,6 @@ const SectionPlaceholder = () => (
 
 const unknown = () => m.rule_unknown();
 
-const categoryWithFormat = (category: string, format: string) => (
-  <>
-    {category}
-    <br />
-    {format}
-  </>
-);
-
 const countInCategories = (
   participants: ParticipantWithRelations[],
   names: string[],
@@ -90,23 +80,17 @@ const countInCategories = (
   participants.filter((participant) => names.includes(participant.categoryInfo.name))
     .length;
 
-const countShowcaseCategory = (participants: ParticipantWithRelations[]): number =>
-  participants.filter((participant) =>
-    participant.categoryInfo.name.toUpperCase().includes("SHOWCASE"),
-  ).length;
-
 const seedCountCell = (count: number) => String(count);
 
 const categoryTableRow = (
   category: ReactNode,
-  seedData: RuleSeedData,
-  match: (lists: RuleSeedData) => { cs: number; gbb: number },
+  match: { cs: number; gbb: number },
 ) =>
   [
     category,
     unknown(),
-    seedCountCell(match(seedData).cs),
-    seedCountCell(match(seedData).gbb),
+    seedCountCell(match.cs),
+    seedCountCell(match.gbb),
     unknown(),
   ] as (string | ReactNode)[];
 
@@ -125,14 +109,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
   const tagSeedCounts = {
     cs: countInCategories(seedData.otherSeed, [TAG_TEAM]),
     gbb: countInCategories(seedData.gbbSeed, [TAG_TEAM]),
-  };
-  const legacySeedCounts = {
-    cs: countInCategories(seedData.otherSeed, [LEGACY_BATTLE]),
-    gbb: countInCategories(seedData.gbbSeed, [LEGACY_BATTLE]),
-  };
-  const showcaseSeedCounts = {
-    cs: countShowcaseCategory(seedData.otherSeed),
-    gbb: countShowcaseCategory(seedData.gbbSeed),
   };
 
   return (
@@ -191,23 +167,13 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
             </a>
           </li>
           <li>
-            <a href="#showcase-detail-section" className={anchorClass}>
-              {m.rule_showcase_title({ SHOWCASE })}
-            </a>
-          </li>
-          <li>
-            <a href="#legacy-battle-section" className={anchorClass}>
-              {LEGACY_BATTLE}
+            <a href="#judges-section" className={anchorClass}>
+              {m.rule_judges_list()}
             </a>
           </li>
           <li>
             <a href="#wildcard-rules-section" className={anchorClass}>
               {m.rule_wildcard_deadline_title({ Wildcard: WILDCARD })}
-            </a>
-          </li>
-          <li>
-            <a href="#judges-section" className={anchorClass}>
-              {m.rule_judges_list()}
             </a>
           </li>
         </ol>
@@ -236,29 +202,9 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
               `GBB\n${prevYear}`,
               m.rule_col_total(),
             ],
-            ...[
-              categoryTableRow(
-                categoryWithFormat(SOLO, m.rule_gbb27_format_solo()),
-                seedData,
-                () => soloSeedCounts,
-              ),
-              categoryTableRow(
-                categoryWithFormat(LOOPSTATION, m.rule_gbb27_format_loopstation()),
-                seedData,
-                () => loopSeedCounts,
-              ),
-              categoryTableRow(
-                categoryWithFormat(TAG_TEAM, m.rule_gbb27_format_tag_team()),
-                seedData,
-                () => tagSeedCounts,
-              ),
-              categoryTableRow(LEGACY_BATTLE, seedData, () => legacySeedCounts),
-              categoryTableRow(
-                m.rule_category_showcases(),
-                seedData,
-                () => showcaseSeedCounts,
-              ),
-            ],
+            categoryTableRow(SOLO, soloSeedCounts),
+            categoryTableRow(LOOPSTATION, loopSeedCounts),
+            categoryTableRow(TAG_TEAM, tagSeedCounts),
           ]}
           textCenter
         />
@@ -315,20 +261,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
             fullWidth
           />
         </div>
-      </RuleSection>
-
-      <RuleSection>
-        <RuleSectionHeading id="showcase-detail-section">
-          {m.rule_showcase_title({ SHOWCASE })}
-        </RuleSectionHeading>
-        <SectionPlaceholder />
-      </RuleSection>
-
-      <RuleSection>
-        <RuleSectionHeading id="legacy-battle-section">
-          {LEGACY_BATTLE}
-        </RuleSectionHeading>
-        <SectionPlaceholder />
       </RuleSection>
 
       <RuleSection>
@@ -392,8 +324,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
                 {m.rule_result_announcement()} {unknown()}
               </>,
             ],
-            [LEGACY_BATTLE, unknown()],
-            [m.rule_category_showcases(), unknown()],
           ]}
           textCenter
         />
@@ -401,13 +331,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
         <RuleSubSection>
           <RuleSubHeading>
             {LOOPSTATION} / {SOLO} {m.rule_special_rules()}
-          </RuleSubHeading>
-          <SectionPlaceholder />
-        </RuleSubSection>
-
-        <RuleSubSection>
-          <RuleSubHeading>
-            {m.rule_category_showcases()} {m.rule_eligibility_condition()}
           </RuleSubHeading>
           <SectionPlaceholder />
         </RuleSubSection>

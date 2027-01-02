@@ -20,4 +20,3 @@ export const CHATGPT = "ChatGPT";
 export const TAG_TEAM_LOOPSTATION = "Tag Team Loopstation";
 export const COMEBACK_WILDCARD = "COMEBACK Wildcard";
 export const SOLO_WILDCARD = "Solo Wildcard";
-export const LEGACY_BATTLE = "Legacy Battle";
