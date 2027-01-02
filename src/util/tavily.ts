@@ -31,6 +31,26 @@ export type ProcessedBeatboxerSearch = {
   answer: string;
 };
 
+/** Tavily 検索結果タイトルの表示上限（文字数）。 */
+export const TAVILY_RESULT_TITLE_MAX_LENGTH = 80;
+
+/**
+ * 長すぎる Tavily 検索結果タイトルを途中で切る。
+ *
+ * Args:
+ *   title: 検索結果のタイトル。
+ *
+ * Returns:
+ *   上限以内なら元の文字列。超過時は先頭を残して末尾に省略記号を付ける。
+ */
+export const truncateTavilyResultTitle = (title: string): string => {
+  const chars = Array.from(title);
+  if (chars.length <= TAVILY_RESULT_TITLE_MAX_LENGTH) {
+    return title;
+  }
+  return `${chars.slice(0, TAVILY_RESULT_TITLE_MAX_LENGTH).join("")}…`;
+};
+
 /**
  * ロケールに応じた Tavily answer テキストを取得する。
  *

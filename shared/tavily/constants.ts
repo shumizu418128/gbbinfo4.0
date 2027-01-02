@@ -7,7 +7,8 @@ export const BAN_WORDS = [
   "JPN CUP",
   "WIKI",
   "/PLAYLIST",
-  "TIMETREE"
+  "TIMETREE",
+  "ABEMA"
 ] as const;
 
 export const TAVILY_EXCLUDE_DOMAINS = [
@@ -21,6 +22,7 @@ export const TAVILY_EXCLUDE_DOMAINS = [
   "amzn.to",
   "walmart.com",
   "ebay.com",
+  "abema.tv"
 ] as const;
 
 /** ローカル Tavily キャッシュ（gitignore）。 */

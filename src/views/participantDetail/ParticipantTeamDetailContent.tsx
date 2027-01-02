@@ -14,7 +14,10 @@ import type {
   PastParticipationEntry,
 } from "~/db/participant.js";
 import { getCountryName, resolveParticipantCountries } from "~/util/country.js";
-import type { ProcessedBeatboxerSearch } from "~/util/tavily.js";
+import {
+  truncateTavilyResultTitle,
+  type ProcessedBeatboxerSearch,
+} from "~/util/tavily.js";
 import {
   getMemberDetailHref,
   getParticipantDetailHref,
@@ -214,7 +217,7 @@ export const ParticipantTeamDetailContent = ({
         rel="noopener noreferrer"
         className={anchorClass}
       >
-        {item.title}
+        {truncateTavilyResultTitle(item.title)}
       </a>,
     ]),
   ];
@@ -234,7 +237,7 @@ export const ParticipantTeamDetailContent = ({
         rel="noopener noreferrer"
         className={anchorClass}
       >
-        {item.title}
+        {truncateTavilyResultTitle(item.title)}
       </a>,
     ]),
   ];
