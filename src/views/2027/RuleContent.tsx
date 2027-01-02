@@ -187,9 +187,6 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
           {m.rule_seeds_title()}
         </RuleSectionHeading>
         <p className={paragraphClass}>{m.rule_seeds_intro()}</p>
-        <PostIt>
-          <p>{m.rule_seeds_markovich_note()}</p>
-        </PostIt>
         <ul className="mb-8 list-disc space-y-2 pl-8">
           <li>
             GBB {prevYear} {m.rule_top_winners()}
@@ -205,6 +202,9 @@ export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
             {m.rule_seeds_gbb_title({ prevYear: String(prevYear) })}
           </RuleSubHeading>
           <RuleSeedTable participants={seedData.gbbSeed} locale={locale} />
+          <PostIt>
+            <p>{m.rule_seeds_markovich_note()}</p>
+          </PostIt>
         </RuleSubSection>
 
         <RuleSubSection>
