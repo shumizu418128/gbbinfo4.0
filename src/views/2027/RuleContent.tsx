@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { LinkCard } from "~/components/LinkCard.js";
 import { PostIt } from "~/components/PostIt.js";
+import { RuleSeedTable } from "~/components/RuleSeedTable.js";
 import { Table } from "~/components/Table.js";
+import type { ParticipantWithRelations } from "~/db/participant.js";
 import type { SupportedLanguage } from "~/constants/languageLabels.js";
 import {
   BEATBOXER,
@@ -16,9 +18,16 @@ import {
 import { anchorClass } from "~/constants/linkStyle.js";
 import * as m from "../../../paraglide/messages.js";
 
+type RuleSeedData = {
+  gbbSeed: ParticipantWithRelations[];
+  otherSeed: ParticipantWithRelations[];
+  cancelled: ParticipantWithRelations[];
+};
+
 type RuleContentProps = {
   locale: SupportedLanguage;
   year: number;
+  seedData: RuleSeedData;
 };
 
 const sectionClass = "mb-4 text-2xl font-bold";
@@ -74,11 +83,57 @@ const categoryWithFormat = (category: string, format: string) => (
   </>
 );
 
-const unknownRow = (category: ReactNode) =>
-  [category, unknown(), unknown(), unknown(), unknown()] as (string | ReactNode)[];
+const countInCategories = (
+  participants: ParticipantWithRelations[],
+  names: string[],
+): number =>
+  participants.filter((participant) => names.includes(participant.categoryInfo.name))
+    .length;
 
-export const RuleContent = ({ locale, year }: RuleContentProps) => {
+const countShowcaseCategory = (participants: ParticipantWithRelations[]): number =>
+  participants.filter((participant) =>
+    participant.categoryInfo.name.toUpperCase().includes("SHOWCASE"),
+  ).length;
+
+const seedCountCell = (count: number) => String(count);
+
+const categoryTableRow = (
+  category: ReactNode,
+  seedData: RuleSeedData,
+  match: (lists: RuleSeedData) => { cs: number; gbb: number },
+) =>
+  [
+    category,
+    unknown(),
+    seedCountCell(match(seedData).cs),
+    seedCountCell(match(seedData).gbb),
+    unknown(),
+  ] as (string | ReactNode)[];
+
+export const RuleContent = ({ locale, year, seedData }: RuleContentProps) => {
   const prevYear = year - 1;
+  const participantsPath = `/${locale}/${year}/participants`;
+
+  const soloSeedCounts = {
+    cs: countInCategories(seedData.otherSeed, [SOLO]),
+    gbb: countInCategories(seedData.gbbSeed, [SOLO]),
+  };
+  const loopSeedCounts = {
+    cs: countInCategories(seedData.otherSeed, [LOOPSTATION]),
+    gbb: countInCategories(seedData.gbbSeed, [LOOPSTATION]),
+  };
+  const tagSeedCounts = {
+    cs: countInCategories(seedData.otherSeed, [TAG_TEAM]),
+    gbb: countInCategories(seedData.gbbSeed, [TAG_TEAM]),
+  };
+  const legacySeedCounts = {
+    cs: countInCategories(seedData.otherSeed, [LEGACY_BATTLE]),
+    gbb: countInCategories(seedData.gbbSeed, [LEGACY_BATTLE]),
+  };
+  const showcaseSeedCounts = {
+    cs: countShowcaseCategory(seedData.otherSeed),
+    gbb: countShowcaseCategory(seedData.gbbSeed),
+  };
 
   return (
     <main className="bg-(--background-color) pt-16">
@@ -131,6 +186,11 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
             </a>
           </li>
           <li>
+            <a href="#seeds-section" className={anchorClass}>
+              {m.rule_seeds_title()}
+            </a>
+          </li>
+          <li>
             <a href="#showcase-detail-section" className={anchorClass}>
               {m.rule_showcase_title({ SHOWCASE })}
             </a>
@@ -177,22 +237,84 @@ export const RuleContent = ({ locale, year }: RuleContentProps) => {
               m.rule_col_total(),
             ],
             ...[
-              unknownRow(
+              categoryTableRow(
                 categoryWithFormat(SOLO, m.rule_gbb27_format_solo()),
+                seedData,
+                () => soloSeedCounts,
               ),
-              unknownRow(
+              categoryTableRow(
                 categoryWithFormat(LOOPSTATION, m.rule_gbb27_format_loopstation()),
+                seedData,
+                () => loopSeedCounts,
               ),
-              unknownRow(
+              categoryTableRow(
                 categoryWithFormat(TAG_TEAM, m.rule_gbb27_format_tag_team()),
+                seedData,
+                () => tagSeedCounts,
               ),
-              unknownRow(LEGACY_BATTLE),
-              unknownRow(m.rule_category_showcases()),
+              categoryTableRow(LEGACY_BATTLE, seedData, () => legacySeedCounts),
+              categoryTableRow(
+                m.rule_category_showcases(),
+                seedData,
+                () => showcaseSeedCounts,
+              ),
             ],
           ]}
           textCenter
         />
         <p className={paragraphClass}>{m.rule_category_note()}</p>
+      </RuleSection>
+
+      <RuleSection>
+        <RuleSectionHeading id="seeds-section">
+          {m.rule_seeds_title()}
+        </RuleSectionHeading>
+        <p className={paragraphClass}>{m.rule_seeds_intro()}</p>
+        <ul className="mb-8 list-disc space-y-2 pl-8">
+          <li>
+            GBB {prevYear} {m.rule_top_winners()}
+          </li>
+          <li>
+            {m.rule_challenger_series()} {m.rule_challenger_winners_only()}
+          </li>
+          <li>Wildcard</li>
+        </ul>
+
+        <RuleSubSection>
+          <RuleSubHeading>
+            {m.rule_seeds_gbb_title({ prevYear: String(prevYear) })}
+          </RuleSubHeading>
+          <RuleSeedTable participants={seedData.gbbSeed} locale={locale} />
+        </RuleSubSection>
+
+        <RuleSubSection>
+          <RuleSubHeading>{m.rule_seeds_cs_title()}</RuleSubHeading>
+          <RuleSeedTable participants={seedData.otherSeed} locale={locale} />
+          <PostIt>
+            <p>
+              {m.rule_seeds_cs_note()}
+              <br />
+              {m.rule_seeds_cs_example({ Wildcard: WILDCARD })}
+            </p>
+          </PostIt>
+        </RuleSubSection>
+
+        <RuleSubSection>
+          <RuleSubHeading>{m.withdrawn_list()}</RuleSubHeading>
+          <RuleSeedTable participants={seedData.cancelled} cancelled locale={locale} />
+        </RuleSubSection>
+
+        <div className="mb-8 mt-8">
+          <LinkCard
+            text={
+              <span>
+                {m.wildcard_result_and_participants({ Wildcard: WILDCARD })}
+              </span>
+            }
+            href={participantsPath}
+            fullWidth
+          />
+        </div>
       </RuleSection>
 
       <RuleSection>
